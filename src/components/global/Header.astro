@@ -1,0 +1,40 @@
+---
+import Brand from './Brand.astro';
+import { navigation } from '../../data/navigation';
+import { site } from '../../data/site';
+---
+<header class="site-header" data-header>
+  <div class="contact-rail">
+    <div class="shell contact-rail__inner">
+      <span>Serving the Chicago community since {site.established}</span>
+      <div><a href={`mailto:${site.email}`}>{site.email}</a><span aria-hidden="true">•</span><a href={site.phoneHref}>{site.phone}</a></div>
+    </div>
+  </div>
+  <div class="shell nav-row">
+    <Brand />
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <div class="nav-actions">
+      <a class="text-action" href="/refer-a-patient/">Refer a patient</a>
+      <a class="button button--small" href="/request-care/">Request care</a>
+    </div>
+    <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" data-menu-button>
+      <span>Menu</span><i></i><i></i>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" data-mobile-menu hidden>
+    {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+    <a href="/refer-a-patient/">Refer a patient</a>
+    <a class="button" href="/request-care/">Request care</a>
+  </nav>
+</header>
+<script>
+  const button = document.querySelector('[data-menu-button]');
+  const menu = document.querySelector('[data-mobile-menu]');
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!open));
+    if (menu instanceof HTMLElement) menu.hidden = open;
+  });
+</script>

@@ -1,0 +1,30 @@
+---
+import type { InfoPage } from '../data/pages';
+const { page } = Astro.props as { page: InfoPage };
+const isContact = ['request-care','refer-a-patient','contact','check-eligibility'].includes(page.path);
+---
+<section class="interior-hero">
+  <div class="shell interior-hero__grid">
+    <div><p class="eyebrow eyebrow--dark"><span></span>{page.eyebrow}</p><h1>{page.title}</h1></div>
+    <p>{page.intro}</p>
+  </div>
+</section>
+<section class="answer-section">
+  <div class="shell answer-grid">
+    <aside><p>On this page</p><a href="#essentials">The essentials</a><a href="#next-step">Next step</a></aside>
+    <div>
+      <section class="answer-block" id="essentials">
+        <p class="section-kicker">The essentials</p>
+        <h2>{isContact ? 'Reach the right person without the runaround.' : 'What to know first.'}</h2>
+        <ul>{page.points.map((point) => <li>{point}</li>)}</ul>
+        {page.note && <p class="verification-note"><strong>Important:</strong> {page.note}</p>}
+      </section>
+      <section class="next-step" id="next-step">
+        <p class="section-kicker">A practical next step</p>
+        <h2>Not sure where to begin?</h2>
+        <p>Call intake to talk through the situation, or use the professional referral pathway when you are coordinating care for a patient.</p>
+        <div class="inline-actions"><a class="button" href="tel:+17737923333">Call 773-792-3333</a><a class="arrow-link" href="/request-care/">Request care <span>→</span></a></div>
+      </section>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InteriorPage from '../components/InteriorPage.astro';
+import { pages } from '../data/pages';
+import { services } from '../data/services';
+export const prerender = true;
+
+export function getStaticPaths() {
+  const infoPaths = pages.map((page) => ({ params: { slug: page.path }, props: { page } }));
+  const servicePaths = services.map((service) => ({
+    params: { slug: `services/${service.slug}` },
+    props: { page: { path:`services/${service.slug}`, eyebrow:service.eyebrow, title:service.title, description:service.description, intro:service.intro, points:service.includes, note:'Individual services depend on orders, clinical need, eligibility, and the plan of care.' } },
+  }));
+  return [...infoPaths, ...servicePaths];
+}
+const { page } = Astro.props;
+const breadcrumbSchema = {
+  '@context':'https://schema.org', '@type':'BreadcrumbList',
+  itemListElement: page.path.split('/').map((segment:string, index:number, segments:string[]) => ({ '@type':'ListItem', position:index+1, name:segment.replaceAll('-',' '), item:`https://h3chealth.com/${segments.slice(0,index+1).join('/')}/` })),
+};
+const pageSchema = page.path.startsWith('services/')
+  ? { '@context':'https://schema.org', '@type':'Service', name:page.eyebrow, description:page.description, url:Astro.url.href, provider:{'@id':'https://h3chealth.com/#organization'} }
+  : { '@context':'https://schema.org', '@type':'WebPage', name:page.title, description:page.description, url:Astro.url.href };
+---
+<BaseLayout title={`${page.eyebrow} | Healing Hands Home Care`} description={page.description}>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify([breadcrumbSchema,pageSchema])} />
+  <InteriorPage page={page} />
+</BaseLayout>

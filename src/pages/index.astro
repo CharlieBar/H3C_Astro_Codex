@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+export const prerender = true;
+---
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__media" aria-hidden="true"><img src="/images/home-care-hero.webp" alt="" width="1774" height="887" fetchpriority="high" /></div>
+    <div class="hero__wash" aria-hidden="true"></div>
+    <div class="shell hero__inner">
+      <div class="hero__copy" data-hero-copy>
+        <p class="eyebrow"><span></span>Healing Hands Home Care · Chicago</p>
+        <h1 id="hero-title">Expert care.<br /><em>Right where</em><br />life happens.</h1>
+        <p class="hero__lede">Skilled home health care, nursing, therapy, and recovery support delivered in the comfort of home—with clarity for every next step.</p>
+        <div class="hero__actions">
+          <a class="button" href="/request-care/">Request home health care <span aria-hidden="true">↗</span></a>
+          <a class="button button--ghost" href="/refer-a-patient/">Refer a patient</a>
+        </div>
+        <p class="hero__phone">Prefer to talk? <a href={site.phoneHref}>{site.phone}</a></p>
+      </div>
+    </div>
+    <div class="hero__trust">
+      <div class="shell hero__trust-inner">
+        <p><strong>Since 2002</strong><span>Serving Chicago patients and families</span></p>
+        <p><strong>7 disciplines</strong><span>Nursing, therapy, and in-home support</span></p>
+        <p><strong>One call</strong><span>To understand care and referral options</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="intro-section">
+    <div class="shell intro-grid">
+      <p class="section-kicker">Care that meets you at home</p>
+      <div>
+        <h2>Recovery does not stop when you leave the hospital.</h2>
+        <p>A return home can bring relief—and a new set of questions. Healing Hands helps patients and families navigate the next phase with skilled services delivered where daily life actually happens.</p>
+        <a class="arrow-link" href="/patients-families/">How home health works <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="services-section" aria-labelledby="services-title">
+    <div class="shell section-head" data-reveal>
+      <div><p class="section-kicker">Coordinated disciplines</p><h2 id="services-title">One care plan.<br /><em>The right team</em> around it.</h2></div>
+      <p>Home health is most effective when each discipline has a clear role and the team works toward shared, practical goals.</p>
+    </div>
+    <div class="service-rail" data-reveal>
+      {services.map((service, index) => (
+        <a class="service-card" href={`/services/${service.slug}/`}>
+          <span>0{index + 1}</span><h3>{service.eyebrow}</h3><p>{service.description}</p><strong>Explore service <i aria-hidden="true">↗</i></strong>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="process-section">
+    <div class="shell process-grid">
+      <div class="process-copy" data-reveal><p class="section-kicker">From referral to home</p><h2>A care pathway you can understand.</h2><p>Clear steps help patients, families, and professionals know what happens next—without promising an outcome before the referral is reviewed.</p><a class="button" href="/patients-families/getting-started/">See how care starts</a></div>
+      <ol class="process-list" data-reveal>
+        <li><span>01</span><div><h3>Start the conversation</h3><p>A patient, family member, clinician, hospital, or case manager contacts intake.</p></div></li>
+        <li><span>02</span><div><h3>Review the need</h3><p>The team reviews the referral, clinical needs, documentation, and eligibility information.</p></div></li>
+        <li><span>03</span><div><h3>Coordinate the plan</h3><p>Care is organized with the ordering clinician and the patient’s plan of care.</p></div></li>
+        <li><span>04</span><div><h3>Begin home visits</h3><p>Appropriate clinicians provide authorized services and track progress at home.</p></div></li>
+      </ol>
+    </div>
+  </section>
+  <section class="medicare-feature">
+    <div class="shell medicare-grid">
+      <div class="medicare-mark" aria-hidden="true"><span>M</span><p>Plain-language guidance</p></div>
+      <div data-reveal><p class="section-kicker">Medicare & eligibility</p><h2>Rules can feel complicated. The explanation should not.</h2><p>Eligibility generally depends on a qualifying skilled need, homebound status, provider orders, a plan of care, and other Medicare requirements. Coverage decisions are individualized.</p><div class="inline-actions"><a class="button" href="/medicare-home-health/">Understand Medicare home health</a><a class="arrow-link" href="/check-eligibility/">Check next steps <span>→</span></a></div></div>
+    </div>
+  </section>
+  <section class="wound-feature">
+    <div class="wound-feature__visual" aria-hidden="true"><div class="clinical-lines"></div><strong>Consistency.<br />Education.<br />Escalation.</strong></div>
+    <div class="wound-feature__copy" data-reveal><p class="section-kicker">Focused clinical capability</p><h2>Wound care needs consistency.</h2><p>Home wound care may include ordered dressing changes, assessment, caregiver education, infection-prevention teaching, and timely communication when a wound changes.</p><a class="button button--ghost" href="/services/wound-care/">Explore wound care</a></div>
+  </section>
+  <section class="audience-section">
+    <div class="shell audience-grid">
+      <article data-reveal><p class="section-kicker">Patients & families</p><h2>You should not have to figure out home health alone.</h2><p>Understand referrals, eligibility, what a visit may look like, and how different disciplines work together.</p><a class="arrow-link" href="/patients-families/">Open the family guide <span>→</span></a></article>
+      <article data-reveal><p class="section-kicker">Healthcare professionals</p><h2>A clearer path from referral to home.</h2><p>Find intake contacts, referral guidance, and focused information for physicians, discharge teams, and case managers.</p><a class="arrow-link" href="/refer-a-patient/">Refer a patient <span>→</span></a></article>
+    </div>
+  </section>
+  <section class="local-section"><div class="shell local-grid"><p class="section-kicker">Chicago · Since 2002</p><div><h2>Local experience. Care that reaches the front door.</h2><p>Healing Hands has served the Chicago market since 2002. Call intake to confirm current availability for a specific address while exact service boundaries are verified.</p><a class="arrow-link" href="/service-areas/chicago/">Explore Chicago service information <span>→</span></a></div></div></section>
+  <section class="resources-section">
+    <div class="shell resources-head" data-reveal><p class="section-kicker">Knowledge Center</p><h2>Answers for the questions that come before care.</h2><a class="arrow-link" href="/resources/">Browse all resources <span>→</span></a></div>
+    <div class="shell resource-list">
+      <a href="/resources/what-is-home-health-care/"><span>Medicare home health</span><h3>What is home health care? A Chicago family guide.</h3><i>Read guide ↗</i></a>
+      <a href="/care/post-hospital-care/"><span>Hospital to home</span><h3>What happens after a hospital orders home health?</h3><i>Read guide ↗</i></a>
+      <a href="/services/physical-therapy/"><span>Therapy at home</span><h3>What does home physical therapy look like?</h3><i>Read guide ↗</i></a>
+    </div>
+  </section>
+  <section class="final-cta"><div class="shell final-cta__inner" data-reveal><p class="eyebrow"><span></span>Healing Hands intake</p><h2>Need help figuring out the next step?</h2><p>If you are a patient or family member, contact intake. If you are a healthcare professional, use the referral pathway for faster routing.</p><div class="hero__actions"><a class="button" href="/request-care/">Request care</a><a class="button button--ghost" href="/refer-a-patient/">Refer a patient</a><a class="final-phone" href={site.phoneHref}>{site.phone}</a></div></div></section>
+  <a class="mobile-call" href={site.phoneHref}><span>Call intake</span><strong>{site.phone}</strong></a>
+</BaseLayout>
+
+<script>import '../scripts/motion.js';</script>

@@ -1,0 +1,7 @@
+---
+const { light = false } = Astro.props;
+---
+<a class:list={['brand', { 'brand--light': light }]} href="/" aria-label="Healing Hands Home Care, home">
+  <span class="brand__mark" aria-hidden="true"><i></i><b></b></span>
+  <span class="brand__type"><strong>Healing Hands</strong><small>HOME CARE</small></span>
+</a>

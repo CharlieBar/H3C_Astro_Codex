@@ -1,7 +1,9 @@
 ---
 import type { InfoPage } from '../data/pages';
-const { page } = Astro.props as { page: InfoPage };
+import type { PageDetail } from '../data/pageDetails';
+const { page, detail } = Astro.props as { page: InfoPage; detail?: PageDetail };
 const isContact = ['request-care','refer-a-patient','contact','check-eligibility'].includes(page.path);
+const navItems = detail?.sections ?? [];
 ---
 <section class="interior-hero">
   <div class="shell interior-hero__grid">
@@ -11,7 +13,7 @@ const isContact = ['request-care','refer-a-patient','contact','check-eligibility
 </section>
 <section class="answer-section">
   <div class="shell answer-grid">
-    <aside><p>On this page</p><a href="#essentials">The essentials</a><a href="#next-step">Next step</a></aside>
+    <aside><p>On this page</p><a href="#essentials">The essentials</a>{navItems.map((section) => <a href={`#${section.id}`}>{section.kicker}</a>)}{detail?.faqs && <a href="#faqs">FAQs</a>}<a href="#next-step">Next step</a></aside>
     <div>
       <section class="answer-block" id="essentials">
         <p class="section-kicker">The essentials</p>
@@ -19,11 +21,32 @@ const isContact = ['request-care','refer-a-patient','contact','check-eligibility
         <ul>{page.points.map((point) => <li>{point}</li>)}</ul>
         {page.note && <p class="verification-note"><strong>Important:</strong> {page.note}</p>}
       </section>
+      {detail?.sections.map((section) => (
+        <section class="detail-block" id={section.id}>
+          <p class="section-kicker">{section.kicker}</p>
+          <h2>{section.title}</h2>
+          {section.body && <p>{section.body}</p>}
+          {section.items && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}
+        </section>
+      ))}
+      {detail?.safety && <section class="safety-note" aria-labelledby="safety-heading"><p class="section-kicker">Safety & escalation</p><h2 id="safety-heading">Know when not to wait.</h2><p>{detail.safety}</p></section>}
+      {detail?.faqs && (
+        <section class="faq-block" id="faqs">
+          <p class="section-kicker">Frequently asked questions</p><h2>Clear answers before the next step.</h2>
+          <div class="faq-list">{detail.faqs.map((faq) => <details><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div>
+        </section>
+      )}
+      {detail?.related && (
+        <section class="related-block" aria-labelledby="related-heading">
+          <p class="section-kicker">Related guidance</p><h2 id="related-heading">Keep exploring the care pathway.</h2>
+          <div class="related-links">{detail.related.map((link) => <a href={link.href}><strong>{link.label}</strong><span>{link.description}</span><i aria-hidden="true">→</i></a>)}</div>
+        </section>
+      )}
       <section class="next-step" id="next-step">
-        <p class="section-kicker">A practical next step</p>
-        <h2>Not sure where to begin?</h2>
-        <p>Call intake to talk through the situation, or use the professional referral pathway when you are coordinating care for a patient.</p>
-        <div class="inline-actions"><a class="button" href="tel:+17737923333">Call 773-792-3333</a><a class="arrow-link" href="/request-care/">Request care <span>→</span></a></div>
+        <p class="section-kicker">{detail?.cta?.eyebrow ?? 'A practical next step'}</p>
+        <h2>{detail?.cta?.title ?? 'Not sure where to begin?'}</h2>
+        <p>{detail?.cta?.copy ?? 'Call intake to talk through the situation, or use the professional referral pathway when you are coordinating care for a patient.'}</p>
+        <div class="inline-actions"><a class="button" href={detail?.cta?.primaryHref ?? 'tel:+17737923333'}>{detail?.cta?.primaryLabel ?? 'Call 773-792-3333'}</a>{detail?.cta?.secondaryLabel && <a class="arrow-link" href={detail.cta.secondaryHref ?? '/request-care/'}>{detail.cta.secondaryLabel} <span>→</span></a>}</div>
       </section>
     </div>
   </div>

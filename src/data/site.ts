@@ -6,6 +6,8 @@ export const site = {
   phoneHref: 'tel:+17737923333',
   fax: '773-792-3330',
   email: 'intake@h3chealth.com',
+  address: '6730 W. Higgins Ave.',
+  cityStateZip: 'Chicago, IL 60656',
   hours: 'Monday–Friday, 9:00 AM–5:30 PM',
   market: 'Chicago, Illinois',
   established: '2002',

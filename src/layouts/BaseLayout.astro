@@ -12,6 +12,7 @@ const organizationSchema = {
   '@context': 'https://schema.org', '@type': ['Organization', 'LocalBusiness'],
   '@id': `${site.url}/#organization`, name: site.name, url: site.url,
   telephone: '+1-773-792-3333', email: site.email, foundingDate: site.established,
+  address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Chicago', addressRegion: 'IL', postalCode: '60656', addressCountry: 'US' },
 };
 ---
 <!doctype html>
@@ -40,5 +41,6 @@ const organizationSchema = {
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    <a class="mobile-call" href={site.phoneHref} aria-label={`Call Healing Hands intake at ${site.phone}`}><span>Call intake</span><strong>{site.phone}</strong></a>
   </body>
 </html>

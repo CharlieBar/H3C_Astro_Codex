@@ -7,7 +7,7 @@ import { site } from '../../data/site';
     <div class="footer-brand"><Brand light /><p>Skilled care, rehabilitation, education, and recovery support—brought into the place life happens.</p></div>
     <div><h2>Explore</h2><a href="/services/">Services</a><a href="/medicare-home-health/">Medicare & eligibility</a><a href="/patients-families/">Patients & families</a><a href="/resources/">Knowledge center</a></div>
     <div><h2>Connect</h2><a href="/refer-a-patient/">Refer a patient</a><a href="/request-care/">Request care</a><a href="/about/">About</a><a href="/contact/">Contact</a></div>
-    <div class="footer-contact"><h2>Intake</h2><a class="footer-phone" href={site.phoneHref}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><p>{site.hours}<br />Chicago, Illinois</p></div>
+    <div class="footer-contact"><h2>Intake</h2><a class="footer-phone" href={site.phoneHref}>{site.phone}</a><a href={`mailto:${site.email}`}>{site.email}</a><p>{site.hours}<br />{site.address}<br />{site.cityStateZip}</p></div>
   </div>
   <div class="shell footer-bottom"><span>© {new Date().getFullYear()} {site.name}</span><div><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></div></div>
 </footer>

@@ -32,9 +32,16 @@ import { site } from '../../data/site';
 <script>
   const button = document.querySelector('[data-menu-button]');
   const menu = document.querySelector('[data-mobile-menu]');
-  button?.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') === 'true';
-    button.setAttribute('aria-expanded', String(!open));
-    if (menu instanceof HTMLElement) menu.hidden = open;
+  const setMenuOpen = (open: boolean) => {
+    button?.setAttribute('aria-expanded', String(open));
+    if (menu instanceof HTMLElement) menu.hidden = !open;
+  };
+  button?.addEventListener('click', () => setMenuOpen(button.getAttribute('aria-expanded') !== 'true'));
+  menu?.addEventListener('click', (event) => { if (event.target instanceof HTMLAnchorElement) setMenuOpen(false); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      if (button instanceof HTMLElement) button.focus();
+    }
   });
 </script>

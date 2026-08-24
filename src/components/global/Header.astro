@@ -1,47 +1,130 @@
 ---
 import Brand from './Brand.astro';
-import { navigation } from '../../data/navigation';
+import { navigation, serviceNavigationLinks } from '../../data/navigation';
 import { site } from '../../data/site';
+const currentPath = Astro.url.pathname;
+const isSectionActive = (href: string) => currentPath === href || currentPath.startsWith(href);
+const isPageActive = (href: string) => currentPath === href;
 ---
 <header class="site-header" data-header>
   <div class="contact-rail">
     <div class="shell contact-rail__inner">
       <span>Serving the Chicago community since {site.established}</span>
-      <div><a href={`mailto:${site.email}`}>{site.email}</a><span aria-hidden="true">•</span><a href={site.phoneHref}>{site.phone}</a></div>
+      <div><a href={`mailto:${site.email}`} data-analytics-event="intake_email_click" data-analytics-location="contact_rail">{site.email}</a><span aria-hidden="true">•</span><a href={site.phoneHref} data-analytics-event="phone_click" data-analytics-location="contact_rail">{site.phone}</a></div>
     </div>
   </div>
   <div class="shell nav-row">
     <Brand />
     <nav class="desktop-nav" aria-label="Primary navigation">
-      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      {navigation.map((item) => item.sections ? (
+        <div class="nav-disclosure" data-services-disclosure>
+          <div class="nav-disclosure__trigger">
+            <a class:list={{ 'nav-section-link': true, 'is-active': isSectionActive(item.href) }} href={item.href} aria-current={isPageActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            <button type="button" aria-label="Toggle Services navigation" aria-controls="desktop-services-panel" aria-expanded="false" data-services-toggle>
+              <span aria-hidden="true">⌄</span>
+            </button>
+          </div>
+          <div class="services-dropdown" id="desktop-services-panel" data-services-panel>
+            <div class="services-dropdown__head"><span>Services</span><a href="/services/" aria-current={isPageActive('/services/') ? 'page' : undefined}>View all services <i aria-hidden="true">→</i></a></div>
+            <div class="services-dropdown__groups">
+              {item.sections.map((section) => (
+                <div>
+                  <p>{section.label}</p>
+                  {section.links.map((link) => <a class:list={{ 'is-active': isPageActive(link.href) }} href={link.href} aria-current={isPageActive(link.href) ? 'page' : undefined}>{link.label}</a>)}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : <a class:list={{ 'is-active': isSectionActive(item.href) }} href={item.href} aria-current={isPageActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
     <div class="nav-actions">
-      <a class="text-action" href="/refer-a-patient/">Refer a patient</a>
-      <a class="button button--small" href="/request-care/">Request care</a>
+      <a class="text-action" href="/refer-a-patient/" data-analytics-event="refer_patient_click" data-analytics-location="header">Refer a patient</a>
+      <a class="button button--small" href="/request-care/" data-analytics-event="request_care_click" data-analytics-location="header">Request care</a>
     </div>
     <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" data-menu-button>
       <span>Menu</span><i></i><i></i>
     </button>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" data-mobile-menu hidden>
-    {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
-    <a href="/refer-a-patient/">Refer a patient</a>
-    <a class="button" href="/request-care/">Request care</a>
+    {navigation.map((item) => item.sections ? (
+      <div class="mobile-services">
+        <button type="button" aria-controls="mobile-services-panel" aria-expanded={isSectionActive(item.href) ? 'true' : 'false'} data-mobile-services-toggle>
+          <span>{item.label}</span><i aria-hidden="true">⌄</i>
+        </button>
+        <div class="mobile-services__panel" id="mobile-services-panel" data-mobile-services-panel hidden={!isSectionActive(item.href)}>
+          <a class:list={{ 'is-active': isPageActive(item.href) }} href={item.href} aria-current={isPageActive(item.href) ? 'page' : undefined}>All Services</a>
+          {serviceNavigationLinks.map((link) => <a class:list={{ 'is-active': isPageActive(link.href) }} href={link.href} aria-current={isPageActive(link.href) ? 'page' : undefined}>{link.label}</a>)}
+        </div>
+      </div>
+    ) : <a class:list={{ 'is-active': isSectionActive(item.href) }} href={item.href} aria-current={isPageActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
+    <a href="/refer-a-patient/" data-analytics-event="refer_patient_click" data-analytics-location="mobile_menu">Refer a patient</a>
+    <a class="button" href="/request-care/" data-analytics-event="request_care_click" data-analytics-location="mobile_menu">Request care</a>
   </nav>
 </header>
 <script>
   const button = document.querySelector('[data-menu-button]');
   const menu = document.querySelector('[data-mobile-menu]');
+  const mobileServicesToggle = document.querySelector('[data-mobile-services-toggle]');
+  const mobileServicesPanel = document.querySelector('[data-mobile-services-panel]');
+  const desktopDisclosure = document.querySelector('[data-services-disclosure]');
+  const desktopToggle = document.querySelector('[data-services-toggle]');
+  const desktopPanel = document.querySelector('[data-services-panel]');
+  let closeTimer: number | undefined;
+
+  const setDesktopServicesOpen = (open: boolean, returnFocus = false) => {
+    desktopDisclosure?.toggleAttribute('data-open', open);
+    desktopDisclosure?.toggleAttribute('data-closed', !open);
+    desktopToggle?.setAttribute('aria-expanded', String(open));
+    if (returnFocus && desktopToggle instanceof HTMLElement) desktopToggle.focus();
+  };
+
+  const cancelDesktopClose = () => {
+    if (closeTimer) window.clearTimeout(closeTimer);
+  };
+
+  const scheduleDesktopClose = () => {
+    cancelDesktopClose();
+    closeTimer = window.setTimeout(() => setDesktopServicesOpen(false), 180);
+  };
+
+  desktopDisclosure?.addEventListener('pointerenter', () => {
+    cancelDesktopClose();
+    desktopDisclosure.removeAttribute('data-closed');
+  });
+  desktopDisclosure?.addEventListener('pointerleave', scheduleDesktopClose);
+  desktopDisclosure?.addEventListener('focusin', cancelDesktopClose);
+  desktopPanel?.addEventListener('focusin', () => setDesktopServicesOpen(true));
+  desktopDisclosure?.addEventListener('focusout', (event) => {
+    const nextFocus = (event as FocusEvent).relatedTarget;
+    if (!(nextFocus instanceof Node) || !desktopDisclosure.contains(nextFocus)) scheduleDesktopClose();
+  });
+  desktopToggle?.addEventListener('click', () => {
+    const isOpen = desktopToggle.getAttribute('aria-expanded') === 'true';
+    setDesktopServicesOpen(!isOpen);
+  });
+
+  const setMobileServicesOpen = (open: boolean) => {
+    mobileServicesToggle?.setAttribute('aria-expanded', String(open));
+    if (mobileServicesPanel instanceof HTMLElement) mobileServicesPanel.hidden = !open;
+  };
+  mobileServicesToggle?.addEventListener('click', () => setMobileServicesOpen(mobileServicesToggle.getAttribute('aria-expanded') !== 'true'));
+
   const setMenuOpen = (open: boolean) => {
     button?.setAttribute('aria-expanded', String(open));
     if (menu instanceof HTMLElement) menu.hidden = !open;
   };
   button?.addEventListener('click', () => setMenuOpen(button.getAttribute('aria-expanded') !== 'true'));
   menu?.addEventListener('click', (event) => { if (event.target instanceof HTMLAnchorElement) setMenuOpen(false); });
+  document.addEventListener('pointerdown', (event) => {
+    if (desktopDisclosure && event.target instanceof Node && !desktopDisclosure.contains(event.target)) setDesktopServicesOpen(false);
+  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
       setMenuOpen(false);
       if (button instanceof HTMLElement) button.focus();
+    } else if (event.key === 'Escape' && desktopToggle?.getAttribute('aria-expanded') === 'true') {
+      setDesktopServicesOpen(false, true);
     }
   });
 </script>

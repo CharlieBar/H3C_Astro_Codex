@@ -4,10 +4,13 @@ export interface DetailSection {
   title: string;
   body?: string;
   items?: string[];
+  links?: { label: string; href: string; description: string }[];
+  process?: { label: string; description: string }[];
 }
 
 export interface PageDetail {
   sections: DetailSection[];
+  heroActions?: { label: string; href: string; event: 'phone_click' | 'fax_click'; type: 'phone' | 'fax' }[];
   faqs?: { question: string; answer: string }[];
   related?: { label: string; href: string; description: string }[];
   safety?: string;
@@ -250,11 +253,33 @@ export const pageDetails: Record<string, PageDetail> = {
     cta: { eyebrow: 'Need a care-process answer?', title: 'Talk with intake about referral next steps.', copy: 'Keep ordinary email general and call for the approved method before sending protected health information.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333', secondaryLabel: 'Request care', secondaryHref: '/request-care/' },
   },
   'refer-a-patient': {
+    heroActions: [
+      { label: 'Call intake', href: 'tel:+17737923333', event: 'phone_click', type: 'phone' },
+      { label: 'Fax referral', href: 'tel:+17737923330', event: 'fax_click', type: 'fax' },
+    ],
     sections: [
-      { id: 'send', kicker: 'Referral channels', title: 'Use the channel that matches the information.', body: 'For a general routing question, call intake. For referral documents, call first to confirm the approved secure workflow. Do not place protected health information in an ordinary website form or unsecured email.', items: ['Phone: 773-792-3333', 'Fax: 773-792-3330', 'General intake email: intake@h3chealth.com', 'Office hours: Monday–Friday, 9:00 AM–5:30 PM'] },
-      { id: 'prepare', kicker: 'Before you send', title: 'A concise referral reduces avoidable follow-up.', items: ['Patient contact and demographic information', 'Ordering provider and recent face-to-face documentation', 'Relevant order, diagnoses, and skilled need', 'Discharge summary or recent clinical note when applicable', 'Coverage information and requested disciplines', 'Safety, access, caregiver, or language considerations needed for coordination'] },
-      { id: 'review', kicker: 'What intake reviews', title: 'Clinical fit, documentation, coverage, and availability.', body: 'Intake reviews the referral before acceptance. A referral does not guarantee admission, coverage, a particular discipline, or a start-of-care date.' },
-      { id: 'status', kicker: 'Follow-up', title: 'Use direct contact for status and missing items.', body: 'Call intake to confirm receipt, ask what documentation is missing, or clarify the current decision. Do not send duplicate packets until intake confirms they are needed.' },
+      { id: 'who-can-refer', kicker: 'Who can refer', title: 'A professional referral can begin from many care settings.', body: 'Physicians and allowed practitioners, hospital and rehabilitation teams, discharge planners, case managers, social workers, and practice staff may begin the conversation. Patients and families may also call intake, though required orders and documentation must come from appropriate sources.' },
+      { id: 'when-to-consider', kicker: 'When home health may be considered', title: 'Start with the skilled need and the patient’s ability to receive care safely at home.', items: ['Clinical follow-up after hospitalization or surgery', 'Intermittent skilled nursing assessment, teaching, monitoring, or ordered treatment', 'Functional changes that may require physical, occupational, or speech therapy', 'Caregiver teaching tied to the clinician-directed plan', 'Home health aide or medical social services within an eligible coordinated plan'] },
+      { id: 'services', kicker: 'Services available', title: 'Connect the referral to the appropriate discipline.', links: [
+        { label: 'Skilled Nursing', href: '/services/skilled-nursing/', description: 'Assessment, teaching, monitoring, and ordered nursing care.' },
+        { label: 'Physical Therapy', href: '/services/physical-therapy/', description: 'Mobility, balance, strength, transfers, and functional recovery.' },
+        { label: 'Occupational Therapy', href: '/services/occupational-therapy/', description: 'Daily activities, home safety, and adaptive techniques.' },
+        { label: 'Speech Therapy', href: '/services/speech-therapy/', description: 'Communication, cognition, and related functional needs.' },
+        { label: 'Medical Social Services', href: '/services/medical-social-worker/', description: 'Resource guidance, planning, and patient-family support.' },
+        { label: 'Home Health Aide', href: '/services/home-health-aide/', description: 'Eligible personal-care support within the plan of care.' },
+        { label: 'Wound Care', href: '/services/wound-care/', description: 'Ordered wound assessment, care, teaching, and escalation.' },
+      ] },
+      { id: 'process', kicker: 'Referral process', title: 'A clear path from referral to start-of-care planning.', process: [
+        { label: 'Referral', description: 'Intake receives the referral through the approved workflow.' },
+        { label: 'Intake review', description: 'The team checks the request and identifies missing information.' },
+        { label: 'Eligibility / clinical review', description: 'Clinical fit, documentation, coverage, staffing, and service availability are reviewed.' },
+        { label: 'Provider coordination', description: 'The team clarifies orders and the plan with the ordering provider when needed.' },
+        { label: 'Start-of-care planning', description: 'If accepted, the team coordinates the individualized next step without promising a universal timeframe.' },
+      ] },
+      { id: 'prepare', kicker: 'What information may be needed', title: 'Prepare a concise packet; intake confirms the exact requirements.', body: 'Referral documentation may vary by patient, payer, and clinical situation. The Healing Hands intake team can confirm what is needed for a specific referral.', items: ['Patient contact and demographic information', 'Ordering provider and recent face-to-face documentation', 'Relevant order, diagnoses, and skilled need', 'Discharge summary or recent clinical note when applicable', 'Coverage information and requested disciplines', 'Safety, access, caregiver, or language considerations needed for coordination'] },
+      { id: 'coordination', kicker: 'How care is coordinated', title: 'Close the loop across intake, provider, patient, and care team.', body: 'Intake reviews the referral, clarifies missing information, and coordinates accepted services with the ordering provider and the patient’s plan of care. Call intake to confirm receipt, ask what is missing, or clarify current status.' },
+      { id: 'medicare', kicker: 'Medicare & documentation guidance', title: 'Orders and documentation support the review; they do not guarantee admission or coverage.', body: 'For Medicare home health, qualifying skilled need, homebound status, provider assessment and certification, orders, a plan of care, and other applicable requirements generally work together. The payer makes coverage determinations, and Healing Hands must still review clinical fit and availability.' },
+      { id: 'send', kicker: 'Direct contact', title: 'Use the channel that matches the information.', body: 'Call intake for routing and to confirm the approved secure transmission method. Fax referral documents only after confirming the current workflow. Keep ordinary email limited to general questions without protected health information.', items: ['Phone: 773-792-3333', 'Fax: 773-792-3330', 'General intake email: intake@h3chealth.com', 'Office hours: Monday–Friday, 9:00 AM–5:30 PM'] },
     ],
     faqs: [
       { question: 'Can I email a full patient referral?', answer: 'Do not use ordinary email for detailed health information unless Healing Hands confirms an approved secure method. Call intake for the current referral workflow.' },
@@ -264,7 +289,7 @@ export const pageDetails: Record<string, PageDetail> = {
     related: [
       { label: 'For healthcare professionals', href: '/healthcare-professionals/', description: 'Referral guidance for clinicians, hospitals, and case managers.' },
       { label: 'Medicare eligibility', href: '/medicare-home-health/who-qualifies/', description: 'General Medicare home health requirements.' },
-      { label: 'Skilled nursing', href: '/services/skilled-nursing/', description: 'Clinical follow-up, teaching, and monitoring at home.' },
+      { label: 'Physician orders', href: '/medicare-home-health/physician-orders/', description: 'How assessment, certification, orders, and the plan of care connect.' },
     ],
     safety: 'Do not use email or a future website form for emergencies or urgent clinical changes. Call 911 for emergencies and use the established clinical escalation pathway for current patients.',
     cta: { eyebrow: 'Professional intake', title: 'Confirm the secure referral pathway.', copy: 'Call before transmitting protected health information. Intake can confirm the right destination and required documents.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333', secondaryLabel: 'Email a general question', secondaryHref: 'mailto:intake@h3chealth.com' },

@@ -1,0 +1,13 @@
+---
+import type { ConversionType } from '../../data/conversion';
+import EmergencyNotice from './EmergencyNotice.astro';
+import PrivacyNotice from './PrivacyNotice.astro';
+interface Props { type: ConversionType; title: string; description: string; }
+const { type, title, description } = Astro.props;
+---
+<section class="conversion-shell" aria-labelledby={`${type}-heading`} data-conversion-type={type}>
+  <header><p class="section-kicker">Secure contact</p><h2 id={`${type}-heading`}>{title}</h2><p>{description}</p></header>
+  <EmergencyNotice />
+  <slot />
+  <PrivacyNotice />
+</section>

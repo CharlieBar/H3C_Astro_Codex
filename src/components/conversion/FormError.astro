@@ -1,0 +1,5 @@
+---
+interface Props { message?: string; }
+const { message = 'The message could not be sent. Call intake at 773-792-3333 for help.' } = Astro.props;
+---
+<div class="form-status form-status--error" role="alert"><strong>We could not complete that request.</strong><p>{message}</p></div>

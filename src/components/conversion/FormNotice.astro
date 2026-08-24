@@ -1,0 +1,5 @@
+---
+interface Props { title?: string; tone?: 'neutral' | 'warning'; }
+const { title = 'Before you continue', tone = 'neutral' } = Astro.props;
+---
+<aside class:list={{ 'form-notice': true, [`form-notice--${tone}`]: true }}><strong>{title}</strong><div><slot /></div></aside>

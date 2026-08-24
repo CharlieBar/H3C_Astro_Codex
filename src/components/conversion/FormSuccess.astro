@@ -1,0 +1,5 @@
+---
+interface Props { reference?: string; }
+const { reference } = Astro.props;
+---
+<div class="form-status form-status--success" role="status"><strong>Message received.</strong><p>Intake will respond through the approved contact workflow.{reference && <> Reference: {reference}</>}</p></div>

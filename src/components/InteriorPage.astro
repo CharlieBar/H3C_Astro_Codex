@@ -4,11 +4,22 @@ import type { PageDetail } from '../data/pageDetails';
 const { page, detail } = Astro.props as { page: InfoPage; detail?: PageDetail };
 const isContact = ['request-care','refer-a-patient','contact','check-eligibility'].includes(page.path);
 const navItems = detail?.sections ?? [];
+const analyticsEventFor = (href: string) => href.startsWith('tel:+17737923330') ? 'fax_click'
+  : href.startsWith('tel:') ? 'phone_click'
+  : href.startsWith('mailto:') ? 'intake_email_click'
+  : href === '/request-care/' ? 'request_care_click'
+  : href === '/refer-a-patient/' ? 'refer_patient_click'
+  : href === '/check-eligibility/' ? 'eligibility_click'
+  : undefined;
 ---
 <section class="interior-hero">
   <div class="shell interior-hero__grid">
     <div><p class="eyebrow eyebrow--dark"><span></span>{page.eyebrow}</p><h1>{page.title}</h1></div>
-    <p>{page.intro}</p>
+    <div class="interior-hero__side">
+      <p>{page.intro}</p>
+      {detail?.heroActions && <div class="referral-fast-actions" aria-label="Referral contact options">{detail.heroActions.map((action) => <a class="button button--small" href={action.href} data-analytics-event={action.event} data-analytics-location="referral_hero" data-analytics-type={action.type}>{action.label}</a>)}</div>}
+      {page.path === 'refer-a-patient' && <p class="secure-endpoint-status"><strong>Secure online referral:</strong> awaiting an approved submission destination.</p>}
+    </div>
   </div>
 </section>
 <section class="answer-section">
@@ -27,6 +38,8 @@ const navItems = detail?.sections ?? [];
           <h2>{section.title}</h2>
           {section.body && <p>{section.body}</p>}
           {section.items && <ul>{section.items.map((item) => <li>{item}</li>)}</ul>}
+          {section.links && <div class="detail-links">{section.links.map((link) => <a href={link.href}><strong>{link.label}</strong><span>{link.description}</span><i aria-hidden="true">→</i></a>)}</div>}
+          {section.process && <ol class="referral-process">{section.process.map((step, index) => <li><span>0{index + 1}</span><div><strong>{step.label}</strong><p>{step.description}</p></div></li>)}</ol>}
         </section>
       ))}
       {detail?.safety && <section class="safety-note" aria-labelledby="safety-heading"><p class="section-kicker">Safety & escalation</p><h2 id="safety-heading">Know when not to wait.</h2><p>{detail.safety}</p></section>}
@@ -46,7 +59,7 @@ const navItems = detail?.sections ?? [];
         <p class="section-kicker">{detail?.cta?.eyebrow ?? 'A practical next step'}</p>
         <h2>{detail?.cta?.title ?? 'Not sure where to begin?'}</h2>
         <p>{detail?.cta?.copy ?? 'Call intake to talk through the situation, or use the professional referral pathway when you are coordinating care for a patient.'}</p>
-        <div class="inline-actions"><a class="button" href={detail?.cta?.primaryHref ?? 'tel:+17737923333'}>{detail?.cta?.primaryLabel ?? 'Call 773-792-3333'}</a>{detail?.cta?.secondaryLabel && <a class="arrow-link" href={detail.cta.secondaryHref ?? '/request-care/'}>{detail.cta.secondaryLabel} <span>→</span></a>}</div>
+        <div class="inline-actions"><a class="button" href={detail?.cta?.primaryHref ?? 'tel:+17737923333'} data-analytics-event={analyticsEventFor(detail?.cta?.primaryHref ?? 'tel:+17737923333')} data-analytics-location="next_step">{detail?.cta?.primaryLabel ?? 'Call 773-792-3333'}</a>{detail?.cta?.secondaryLabel && <a class="arrow-link" href={detail.cta.secondaryHref ?? '/request-care/'} data-analytics-event={analyticsEventFor(detail.cta.secondaryHref ?? '/request-care/')} data-analytics-location="next_step">{detail.cta.secondaryLabel} <span>→</span></a>}</div>
       </section>
     </div>
   </div>

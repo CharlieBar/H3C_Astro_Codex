@@ -1,1 +1,1 @@
-export const team = [{ name:'Glenda Alday Catangay', role:'Administrator', verificationStatus:'partial' as const }];
+export const team: { name: string; role: string; verificationStatus: 'verified' }[] = [];

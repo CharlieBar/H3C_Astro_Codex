@@ -95,6 +95,140 @@ export const pageDetails: Record<string, PageDetail> = {
     safety: 'This page is general education. The ordering provider documents clinical eligibility, and Medicare or the patient’s plan makes the coverage determination.',
     cta: { eyebrow: 'Check next steps', title: 'Start with the skilled need and referral status.', copy: 'Intake can explain which information is needed for review without promising admission or coverage.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333', secondaryLabel: 'Eligibility pathway', secondaryHref: '/check-eligibility/' },
   },
+  'services/physical-therapy': {
+    sections: [
+      { id: 'who-it-helps', kicker: 'Who it may help', title: 'Skilled movement practice tied to daily function.', body: 'Home physical therapy may be considered when illness, injury, surgery, weakness, pain, or a change in balance makes walking and everyday mobility harder. Services depend on evaluation, orders, eligibility, and the plan of care.', items: ['People returning home after a hospital or rehabilitation stay', 'Patients recovering from knee, hip, or other surgery', 'People with new weakness, balance concerns, or difficulty walking', 'Patients learning to use a walker, cane, or other ordered device'] },
+      { id: 'home-setting', kicker: 'Why home matters', title: 'Practice happens where the real obstacles are.', body: 'The therapist can evaluate movement in the spaces the patient actually uses: the bed, chairs, bathroom, hallways, entry steps, and usual walking routes. That context helps connect clinical goals to safer daily routines.', items: ['Bed mobility and transfers', 'Sit-to-stand practice from the patient’s own chairs', 'Walking on the home’s actual surfaces and routes', 'Stair and threshold practice when appropriate', 'Home safety and fall-risk observations', 'Caregiver instruction for safe assistance'] },
+      { id: 'visit', kicker: 'During a visit', title: 'Assessment, practice, education, and measurable goals.', body: 'A visit may include assessment of strength, balance, gait, transfers, endurance, pain, and device use, followed by exercises or functional practice ordered for the individual. The therapist documents progress and communicates relevant changes to the care team.' },
+      { id: 'questions', kicker: 'Questions to ask', title: 'Understand what to practice between visits.', items: ['Which activity is the immediate priority?', 'How much help should a caregiver provide?', 'Is the walker or cane fitted and used correctly?', 'Which symptoms mean stop, call the care team, or seek emergency help?', 'How will progress be measured in the home?'] },
+    ],
+    faqs: [
+      { question: 'Is home physical therapy only for people who cannot walk?', answer: 'No. It may address balance, transfers, strength, endurance, stairs, device use, and other functional needs. Admission and the plan depend on the individual evaluation and eligibility requirements.' },
+      { question: 'Will therapy guarantee independent walking?', answer: 'No. Goals and progress vary with the person’s condition, orders, participation, safety, and response to treatment. The therapist sets realistic, measurable goals after evaluation.' },
+      { question: 'Should family members practice transfers without instruction?', answer: 'Ask the therapist to demonstrate and observe the technique first. A transfer that is safe for one person may not be safe for another.' },
+    ],
+    related: [
+      { label: 'Post-hospital care', href: '/care/post-hospital-care/', description: 'Prepare for mobility, medication, and safety questions after discharge.' },
+      { label: 'Post-surgical care', href: '/care/post-surgical-home-care/', description: 'Connect recovery instructions with movement and clinical follow-up at home.' },
+      { label: 'Medicare home health', href: '/medicare-home-health/', description: 'Review the general requirements for covered home health services.' },
+    ],
+    safety: 'Stop activity and follow the care plan’s escalation instructions for new or worsening symptoms. Call 911 for chest pain, severe breathing difficulty, signs of stroke, loss of consciousness, a serious fall injury, or another emergency.',
+    cta: { eyebrow: 'Talk with intake', title: 'Could home physical therapy fit the recovery plan?', copy: 'Intake can explain the referral information needed and confirm current availability without promising admission or an outcome.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333', secondaryLabel: 'Request care', secondaryHref: '/request-care/' },
+  },
+  'care/post-hospital-care': {
+    sections: [
+      { id: 'transition', kicker: 'Hospital to home', title: 'The discharge plan has to work in daily life.', body: 'A hospital order or recommendation may begin the home health process, but the agency still reviews the skilled need, documentation, eligibility, coverage, staffing, and service availability. Not every discharged patient qualifies.', items: ['Confirm which clinician will follow the patient after discharge', 'Reconcile the medication list and identify what changed', 'Understand wound, equipment, diet, and activity instructions', 'Know which follow-up appointments are already scheduled'] },
+      { id: 'first-days', kicker: 'What home health may address', title: 'Turn written instructions into safer routines.', body: 'Depending on the order and plan of care, skilled nursing or therapy may assess the patient, reinforce education, review medication instructions, monitor a wound or condition, practice mobility, evaluate the home setup, and communicate important findings.', items: ['New or changed medications', 'Walking, transfers, stairs, and fall risk', 'Ordered wound or device care', 'New equipment and supplies', 'Patient and caregiver questions', 'Changes that should reach the ordering clinician'] },
+      { id: 'prepare', kicker: 'Prepare the home', title: 'Keep the essential information together.', items: ['Discharge instructions and current medication list', 'Provider, pharmacy, and agency contact information', 'Ordered equipment and supplies', 'A clear walking path and safe place for visits', 'A written list of symptoms, questions, and changes'] },
+      { id: 'coordination', kicker: 'Care coordination', title: 'Home findings should connect back to the clinical plan.', body: 'The home health team follows the authorized plan, documents visits, and communicates clinically significant changes through established channels. Medication or treatment changes must come from an authorized prescriber.' },
+    ],
+    faqs: [
+      { question: 'Does a hospital order guarantee home health admission?', answer: 'No. The order or referral starts the process. The agency must still review clinical fit, documentation, eligibility, coverage, staffing, and service availability.' },
+      { question: 'What if the discharge medication list is confusing?', answer: 'Do not guess or stop a medication on your own. Contact the discharging team, prescribing clinician, pharmacist, or home health clinician through the established pathway.' },
+      { question: 'How soon will the first visit happen?', answer: 'Timing depends on the individual referral and review. The website does not promise same-day, next-day, or another start-of-care timeframe.' },
+    ],
+    related: [
+      { label: 'Skilled nursing', href: '/services/skilled-nursing/', description: 'Assessment, teaching, monitoring, and ordered care at home.' },
+      { label: 'Physical therapy', href: '/services/physical-therapy/', description: 'Functional mobility practice in the patient’s real environment.' },
+      { label: 'What happens after a hospital order', href: '/resources/what-happens-after-hospital-orders-home-health/', description: 'A step-by-step guide to referral review and the first visit.' },
+    ],
+    safety: 'Use the discharge instructions and care team’s escalation plan for concerning changes. Call 911 for severe breathing difficulty, chest pain, signs of stroke, uncontrolled bleeding, loss of consciousness, or another emergency.',
+    cta: { eyebrow: 'Plan the transition', title: 'Ask intake what is needed after discharge.', copy: 'Have the discharge team and ordering clinician information nearby. Intake can explain the review process and approved way to share documents.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333', secondaryLabel: 'Request care', secondaryHref: '/request-care/' },
+  },
+  'care/post-surgical-home-care': {
+    sections: [
+      { id: 'support', kicker: 'Recovery at home', title: 'Follow the surgeon’s plan in the setting where recovery happens.', body: 'Home health may be considered when a patient has an ordered skilled need after surgery and can receive care safely at home. Eligibility and the disciplines involved are individualized.', items: ['Skilled assessment and patient or caregiver teaching', 'Ordered wound monitoring or dressing care', 'Medication and symptom education within the plan', 'Walking, transfers, stairs, and exercise practice', 'Home safety and assistive-device use', 'Communication with the surgeon or ordering clinician'] },
+      { id: 'prepare', kicker: 'Before coming home', title: 'Set up the route, supplies, and questions.', items: ['Place frequently used items within easy reach', 'Clear walking paths and secure loose rugs or cords', 'Confirm equipment and weight-bearing instructions', 'Keep the discharge plan, medication list, and follow-up schedule together', 'Ask who to call about the incision, pain, swelling, fever, or mobility changes'] },
+      { id: 'visit', kicker: 'During visits', title: 'Clinical follow-up and functional practice stay connected.', body: 'A nurse may assess, teach, or perform ordered care. A physical therapist may evaluate movement and practice transfers, gait, stairs, or an individualized exercise program. The exact work follows the order and plan of care.' },
+      { id: 'questions', kicker: 'Questions to ask', title: 'Know the boundaries of the recovery plan.', items: ['What activity and weight-bearing instructions apply?', 'How should the incision or dressing be monitored?', 'Which symptoms should be reported, and to whom?', 'Which device should be used for each walking route?', 'When are the surgeon and therapy follow-ups?'] },
+    ],
+    faqs: [
+      { question: 'Does every surgery qualify for home health?', answer: 'No. The person must have an appropriate skilled need and meet the applicable clinical, documentation, payer, and service requirements.' },
+      { question: 'Can home health replace the surgeon’s follow-up?', answer: 'No. Home health works within the ordered plan and communicates relevant findings, but it does not replace surgical follow-up or individualized medical direction.' },
+      { question: 'Can the website tell me how to change a dressing?', answer: 'No. Dressing care must follow the patient-specific order and clinician instruction. Contact the care team if the instructions are unclear.' },
+    ],
+    related: [
+      { label: 'Physical therapy', href: '/services/physical-therapy/', description: 'Practice mobility, transfers, stairs, and device use at home.' },
+      { label: 'Skilled nursing', href: '/services/skilled-nursing/', description: 'Ordered assessment, teaching, monitoring, and clinical care.' },
+      { label: 'Wound care', href: '/services/wound-care/', description: 'Understand ordered wound follow-up and escalation guidance.' },
+      { label: 'Knee replacement guide', href: '/resources/home-health-after-knee-replacement/', description: 'Questions and preparation for recovery after knee replacement.' },
+      { label: 'Hip replacement guide', href: '/resources/home-health-after-hip-replacement/', description: 'Home setup, movement, and clinical follow-up after hip replacement.' },
+      { label: 'Medicare home health', href: '/medicare-home-health/', description: 'Review general eligibility and coverage requirements.' },
+    ],
+    safety: 'Follow the surgeon’s written instructions for urgent concerns. Call 911 for severe breathing difficulty, chest pain, signs of stroke, uncontrolled bleeding, loss of consciousness, or another emergency.',
+    cta: { eyebrow: 'Prepare the referral', title: 'Connect the surgical plan to home.', copy: 'Intake can explain what information may be needed from the surgeon or discharge team and confirm current service availability.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333', secondaryLabel: 'Referral pathway', secondaryHref: '/refer-a-patient/' },
+  },
+  'healthcare-professionals': {
+    sections: [
+      { id: 'pathway', kicker: 'Referral pathway', title: 'Start with the skilled need and current clinical story.', body: 'Call intake for routing and to confirm the approved transmission method. The team reviews whether the requested services can be delivered safely and appropriately under a home health plan.', items: ['Identify the ordering physician or allowed practitioner', 'State the skilled reason for home health', 'Include recent clinical and functional information', 'Identify requested disciplines and patient location', 'Share coverage information through the approved workflow', 'Note safety, access, caregiver, and language considerations'] },
+      { id: 'disciplines', kicker: 'Clinical disciplines', title: 'Match the referral to the patient’s needs at home.', items: ['Skilled nursing', 'Physical therapy', 'Occupational therapy', 'Speech-language pathology', 'Medical social services', 'Home health aide services within an eligible plan', 'Wound care as represented in current agency materials, subject to case-specific availability'] },
+      { id: 'coordination', kicker: 'Coordination philosophy', title: 'Close the loop without overpromising the outcome.', body: 'The agency reviews the referral, clarifies missing information, coordinates an accepted plan with the ordering provider, and communicates relevant status or clinical changes through established channels. The website does not guarantee admission or timing.' },
+      { id: 'documentation', kicker: 'Documentation notes', title: 'Requirements vary; intake confirms the exact packet.', body: 'A recent clinical note or discharge summary, orders, diagnoses supporting the skilled need, medication information, and face-to-face documentation may be relevant. The exact required documents depend on the individual referral and payer rules.' },
+    ],
+    faqs: [
+      { question: 'Who may initiate a referral inquiry?', answer: 'Physicians, hospital teams, discharge planners, case managers, social workers, practice staff, patients, and families may start a conversation. Required orders and documentation still must come from appropriate sources.' },
+      { question: 'Can protected health information be emailed to the general intake address?', answer: 'Do not send protected health information through ordinary email unless intake confirms an approved secure method. Call for the current referral workflow.' },
+      { question: 'Does Healing Hands guarantee acceptance or a start date?', answer: 'No. Clinical fit, documentation, eligibility, coverage, staffing, service area, and safe delivery must be reviewed first.' },
+    ],
+    related: [
+      { label: 'Refer a patient', href: '/refer-a-patient/', description: 'Phone, fax, preparation, and status guidance for referrals.' },
+      { label: 'Medicare documentation', href: '/medicare-home-health/physician-orders/', description: 'Why assessment, certification, orders, and the plan of care matter.' },
+      { label: 'Post-hospital care', href: '/care/post-hospital-care/', description: 'Support the transition from discharge instructions to home.' },
+    ],
+    safety: 'Use established clinical escalation channels for current patients. Do not use general email for emergencies or urgent patient changes; call 911 for emergencies.',
+    cta: { eyebrow: 'Professional intake', title: 'Confirm the referral pathway before sending records.', copy: 'Call intake for the approved secure destination, case-specific documentation requirements, or referral status.', primaryLabel: 'Refer a patient', primaryHref: '/refer-a-patient/', secondaryLabel: 'Call 773-792-3333', secondaryHref: 'tel:+17737923333' },
+  },
+  'patients-families': {
+    sections: [
+      { id: 'what-it-is', kicker: 'What home health is', title: 'Intermittent clinical care delivered under a plan.', body: 'Home health is different from around-the-clock home care or companionship. Depending on orders and eligibility, nurses, therapists, medical social workers, or home health aides may visit for specific goals and services.' },
+      { id: 'start', kicker: 'How to start', title: 'A conversation begins the review.', items: ['Call intake or speak with the ordering clinician or discharge team', 'Identify the skilled need being considered', 'Ask what assessment, order, and referral documents are needed', 'Confirm coverage and availability for the patient’s address', 'Understand that a conversation or referral does not guarantee admission'] },
+      { id: 'first-visit', kicker: 'The first visit', title: 'Expect assessment, questions, and a clearer plan.', body: 'The clinician confirms information, assesses needs within the discipline’s scope, reviews orders and safety, explains the visit plan, and identifies what the patient or caregiver should know between visits.', items: ['Have the medication list and discharge instructions ready', 'Keep ordered equipment and supplies available', 'Write down symptoms, changes, and questions', 'Ask who to call after hours and in an emergency'] },
+      { id: 'family-role', kicker: 'How family can help', title: 'Support understanding without taking over.', items: ['Listen and take notes with the patient’s permission', 'Use teach-back to confirm instructions', 'Help keep pathways, equipment, and supplies organized', 'Report changes through the care plan’s channels', 'Protect the patient’s choices, privacy, and independence'] },
+    ],
+    faqs: [
+      { question: 'Who comes to the home?', answer: 'Only the disciplines ordered and accepted into the plan may visit. This may include nursing, physical therapy, occupational therapy, speech-language pathology, medical social services, or eligible aide services.' },
+      { question: 'Does Medicare cover home health?', answer: 'Medicare may cover qualifying home health services when all requirements are met. Coverage is individualized and is not guaranteed by contacting the agency.' },
+      { question: 'How is home health different from home care?', answer: 'Home health is skilled, clinician-directed, and generally intermittent. “Home care” may refer to non-clinical companion or custodial support, which follows different eligibility and payment rules.' },
+      { question: 'What should I do in an emergency?', answer: 'Call 911 or seek emergency medical care. Do not wait for a website, email, or routine home health response.' },
+    ],
+    related: [
+      { label: 'What is home health?', href: '/resources/what-is-home-health-care/', description: 'A plain-language family guide to skilled care at home.' },
+      { label: 'Who may qualify?', href: '/medicare-home-health/who-qualifies/', description: 'Understand the general Medicare home health framework.' },
+      { label: 'What to expect', href: '/patients-families/what-to-expect/', description: 'Prepare for visits and communication with the care team.' },
+    ],
+    safety: 'Call 911 for an emergency. For concerning but non-emergency changes, use the specific instructions and phone numbers provided by the patient’s current care team.',
+    cta: { eyebrow: 'A calm next step', title: 'Call intake with the question you have now.', copy: 'You do not need to determine eligibility alone. Intake can explain the process and what information may be needed.', primaryLabel: 'Request care', primaryHref: '/request-care/', secondaryLabel: 'Understand Medicare home health', secondaryHref: '/medicare-home-health/' },
+  },
+  'check-eligibility': {
+    sections: [
+      { id: 'not-automated', kicker: 'What this pathway is', title: 'A guided conversation—not an automated determination.', body: 'The website cannot determine Medicare eligibility, payer coverage, agency acceptance, or whether a particular discipline is appropriate. Intake can help identify the information needed for an individual review.' },
+      { id: 'medicare', kicker: 'For Medicare questions', title: 'Several requirements generally must be met together.', items: ['A qualifying part-time or intermittent skilled need', 'Homebound status under Medicare’s definition', 'Provider assessment, certification, and orders', 'An established and periodically reviewed plan of care', 'Services from a Medicare-certified home health agency'] },
+      { id: 'prepare', kicker: 'Before you call', title: 'Have the facts that shape the review.', items: ['The general skilled need or recovery concern', 'Ordering clinician or discharge-team information', 'How the person currently leaves home and what help is required', 'The requested services and patient location', 'The exact insurance plan name without emailing member identifiers'] },
+    ],
+    faqs: [
+      { question: 'Can Healing Hands guarantee Medicare coverage?', answer: 'No. Medicare or the patient’s health plan makes coverage determinations based on the individual facts and applicable rules.' },
+      { question: 'Does a physician order guarantee admission?', answer: 'No. Orders are important, but the agency still reviews clinical fit, documentation, eligibility, coverage, staffing, service area, and safe delivery.' },
+      { question: 'Should I email my Medicare number?', answer: 'No. Do not send Medicare, insurance member, Social Security, or detailed health information through ordinary email. Call for the approved workflow.' },
+    ],
+    related: [
+      { label: 'Medicare home health', href: '/medicare-home-health/', description: 'The benefit, general requirements, covered services, and limits.' },
+      { label: 'Who qualifies?', href: '/resources/who-qualifies-for-medicare-home-health/', description: 'A detailed plain-language eligibility guide.' },
+      { label: 'Request care', href: '/request-care/', description: 'Contact intake safely without an unapproved online form.' },
+    ],
+    safety: 'Eligibility questions are not emergency care. Call 911 for an emergency or follow the current clinician’s urgent instructions for concerning changes.',
+    cta: { eyebrow: 'General eligibility conversation', title: 'Call intake, then confirm benefits with the payer.', copy: 'Healing Hands can explain the referral review. Medicare or the patient’s plan makes the coverage determination.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333', secondaryLabel: 'Medicare eligibility guide', secondaryHref: '/medicare-home-health/who-qualifies/' },
+  },
+  'about/careers': {
+    sections: [
+      { id: 'interest', kicker: 'Career interest', title: 'Ask what roles and application steps are current.', body: 'No online careers form is configured because an approved secure submission destination has not been confirmed. Call the office for current openings and the approved application process.', items: ['Ask which roles are currently open', 'Confirm where to send a resume or application', 'Do not send identity documents or other sensitive records to an unverified address', 'Expect role-specific credential and background requirements to be explained during the approved process'] },
+    ],
+    related: [
+      { label: 'About Healing Hands', href: '/about/', description: 'The agency’s approach to coordinated care at home.' },
+      { label: 'Our disciplines', href: '/services/', description: 'Explore the services represented in current agency records.' },
+      { label: 'General contact', href: '/contact/', description: 'Office phone, hours, address, and general contact information.' },
+    ],
+    cta: { eyebrow: 'Career interest', title: 'Call for current opportunities.', copy: 'The office can confirm whether a role is open and provide the approved application instructions.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333' },
+  },
   'resources': {
     sections: [
       { id: 'medicare-guides', kicker: 'Medicare home health', title: 'Start with eligibility, coverage, and the homebound standard.', body: 'These guides use Medicare.gov and CMS sources to explain general rules in plain language. They do not make an individual coverage decision.' },
@@ -104,6 +238,13 @@ export const pageDetails: Record<string, PageDetail> = {
       { label: 'Who qualifies?', href: '/resources/who-qualifies-for-medicare-home-health/', description: 'The five general Medicare home health requirements.' },
       { label: 'What Medicare covers', href: '/resources/what-medicare-covers-for-home-health/', description: 'Covered service categories and common exclusions.' },
       { label: 'What homebound means', href: '/resources/what-homebound-means-for-medicare-home-health/', description: 'The two-part standard and permitted absences.' },
+      { label: 'How to get a referral', href: '/resources/how-to-get-home-health-referral/', description: 'Provider orders, referral review, and secure next steps.' },
+      { label: 'After a hospital order', href: '/resources/what-happens-after-hospital-orders-home-health/', description: 'Prepare for referral review, discharge, and the first visit.' },
+      { label: 'After knee replacement', href: '/resources/home-health-after-knee-replacement/', description: 'Home setup, mobility practice, and clinical follow-up.' },
+      { label: 'After hip replacement', href: '/resources/home-health-after-hip-replacement/', description: 'Prepare the home and understand therapy and nursing roles.' },
+      { label: 'Skilled wound care at home', href: '/resources/when-skilled-wound-care-at-home-is-appropriate/', description: 'When ordered wound follow-up may require nursing skill.' },
+      { label: 'What a home health nurse does', href: '/resources/what-home-health-nurse-does/', description: 'Assessment, ordered care, teaching, and coordination.' },
+      { label: 'What home physical therapy looks like', href: '/resources/what-home-physical-therapy-looks-like/', description: 'Movement assessment and practice in the real home environment.' },
     ],
     safety: 'Educational content cannot diagnose a condition, determine eligibility, or replace advice from the patient’s healthcare professional.',
     cta: { eyebrow: 'Need a care-process answer?', title: 'Talk with intake about referral next steps.', copy: 'Keep ordinary email general and call for the approved method before sending protected health information.', primaryLabel: 'Call 773-792-3333', primaryHref: 'tel:+17737923333', secondaryLabel: 'Request care', secondaryHref: '/request-care/' },

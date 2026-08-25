@@ -1,7 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
 
-const root = new URL('../dist/client/', import.meta.url);
+const root = new URL('../dist/', import.meta.url);
 const basePath = root.pathname;
 
 async function walk(directory) {

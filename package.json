@@ -13,8 +13,8 @@
     "validate": "node scripts/validate-build.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "latest",
     "@astrojs/mdx": "latest",
+    "@astrojs/netlify": "^8.2.4",
     "@astrojs/sitemap": "latest",
     "astro": "latest",
     "gsap": "latest"
